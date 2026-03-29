@@ -59,112 +59,87 @@ export default function Waitlist() {
     }
   }
 
+  const inputClass =
+    'w-full bg-[var(--bg-elevated)] border border-[var(--border)] rounded-sm px-4 py-3 text-[var(--text)] placeholder-[var(--muted-2)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/25 focus:border-[var(--accent)] transition-shadow text-sm font-body'
+
   return (
-    <section
-      ref={sectionRef}
-      id="waitlist"
-      className="section relative overflow-hidden"
-      style={{
-        background: 'radial-gradient(ellipse at 50% 50%, rgba(46,185,194,0.08) 0%, transparent 65%), #0A0818',
-      }}
-    >
-      <div className="divider absolute top-0 inset-x-0" />
-
-      {/* Background accent */}
-      <div className="absolute inset-0 grid-bg opacity-60 pointer-events-none" />
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full bg-[#2EB9C2]/05 blur-[120px] pointer-events-none" />
-
-      <div className="relative max-w-2xl mx-auto px-6 text-center">
-        {/* Header */}
-        <div className="reveal mb-10">
-          <div className="chip mb-5 mx-auto w-fit">Get Early Access</div>
-          <h2 className="text-4xl md:text-5xl font-extrabold tracking-tight mb-5">
-            Stop losing leads.
-            <br />
-            <span className="gradient-text">Start scaling with NEXUS.</span>
+    <section ref={sectionRef} id="waitlist" className="section border-b border-[var(--border-light)]">
+      <div className="max-w-xl mx-auto px-6">
+        <div className="reveal mb-10 text-center">
+          <p className="chip mb-3">Early access</p>
+          <h2 className="text-3xl md:text-4xl mb-4 font-semibold leading-tight">
+            See NEXUS on your <span className="headline-accent">own workflows</span>
           </h2>
-          <p className="text-[#8888AA] text-lg">
-            Join the waitlist and be among the first to access the Agentic Automation Architecture
-            that turns your disconnected tools into a profit machine.
+          <p className="text-[var(--muted)] font-body leading-relaxed">
+            Leave your details. We will follow up with a short conversation about fit — no broad mailing
+            lists unless you ask for them.
           </p>
         </div>
 
-        {/* Benefits row */}
-        <div className="flex flex-wrap items-center justify-center gap-4 mb-10 reveal reveal-delay-1">
-          {['Free during beta', 'No credit card', 'Cancel anytime', 'Early-bird pricing locked'].map((b) => (
-            <div key={b} className="flex items-center gap-1.5 text-sm text-[#8888AA]">
-              <CheckCircle size={13} className="text-[#2EB9C2]" />
+        <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 mb-10 reveal reveal-delay-1 text-sm text-[var(--muted)] font-body">
+          {['Beta access', 'No card required', 'Plain-language onboarding'].map((b) => (
+            <div key={b} className="flex items-center gap-1.5">
+              <CheckCircle size={14} className="text-[var(--accent)] shrink-0" strokeWidth={2} />
               {b}
             </div>
           ))}
         </div>
 
-        {/* Form */}
         {state === 'success' ? (
-          <div className="card rounded-2xl p-10 text-center reveal">
-            <CheckCircle size={48} className="text-[#2EB9C2] mx-auto mb-4" />
-            <h3 className="text-2xl font-bold text-[#E8E8F0] mb-2">You're on the list!</h3>
-            <p className="text-[#8888AA]">{message}</p>
-            <p className="text-sm text-[#6B6B8A] mt-3">We'll reach out with exclusive early access details.</p>
+          <div className="card rounded-sm p-10 text-center reveal">
+            <CheckCircle size={40} className="text-[var(--accent)] mx-auto mb-4" strokeWidth={1.75} />
+            <h3 className="text-xl font-semibold text-[var(--text)] mb-2 font-body">Thank you</h3>
+            <p className="text-[var(--muted)] font-body">{message}</p>
+            <p className="text-sm text-[var(--muted-2)] mt-3 font-body">We will be in touch.</p>
           </div>
         ) : (
-          <form
-            onSubmit={handleSubmit}
-            className="card rounded-2xl p-8 text-left reveal reveal-delay-2"
-          >
+          <form onSubmit={handleSubmit} className="card rounded-sm p-8 text-left reveal reveal-delay-2">
             <div className="space-y-4">
-              {/* Name */}
               <div>
-                <label className="block text-sm font-medium text-[#8888AA] mb-1.5">
-                  Your Name
-                </label>
+                <label className="block text-sm font-medium text-[var(--text)] mb-1.5 font-body">Name</label>
                 <input
                   type="text"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  placeholder="Celestin Hakorimana"
-                  className="w-full bg-[#0D0B1E] border border-[#2EB9C2]/20 rounded-xl px-4 py-3 text-[#E8E8F0] placeholder-[#4A4A6A] focus:outline-none focus:border-[#2EB9C2]/60 transition-colors text-sm"
+                  className={inputClass}
+                  autoComplete="name"
                 />
               </div>
 
-              {/* Email */}
               <div>
-                <label className="block text-sm font-medium text-[#8888AA] mb-1.5">
-                  Work Email <span className="text-[#2EB9C2]">*</span>
+                <label className="block text-sm font-medium text-[var(--text)] mb-1.5 font-body">
+                  Work email <span className="text-[var(--accent)]">*</span>
                 </label>
                 <input
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   required
-                  placeholder="you@yourcompany.com"
-                  className="w-full bg-[#0D0B1E] border border-[#2EB9C2]/20 rounded-xl px-4 py-3 text-[#E8E8F0] placeholder-[#4A4A6A] focus:outline-none focus:border-[#2EB9C2]/60 transition-colors text-sm"
+                  placeholder="you@company.com"
+                  className={inputClass}
+                  autoComplete="email"
                 />
               </div>
 
-              {/* Company */}
               <div>
-                <label className="block text-sm font-medium text-[#8888AA] mb-1.5">
-                  Company / Project
-                </label>
+                <label className="block text-sm font-medium text-[var(--text)] mb-1.5 font-body">Company</label>
                 <input
                   type="text"
                   value={company}
                   onChange={(e) => setCompany(e.target.value)}
-                  placeholder="Acme Corp"
-                  className="w-full bg-[#0D0B1E] border border-[#2EB9C2]/20 rounded-xl px-4 py-3 text-[#E8E8F0] placeholder-[#4A4A6A] focus:outline-none focus:border-[#2EB9C2]/60 transition-colors text-sm"
+                  placeholder="Optional"
+                  className={inputClass}
+                  autoComplete="organization"
                 />
               </div>
 
-              {/* Error message */}
               {state === 'error' && (
-                <div className="flex items-center gap-2 text-sm text-red-400 bg-red-400/10 border border-red-400/20 rounded-xl px-4 py-3">
-                  <AlertCircle size={15} />
+                <div className="flex items-center gap-2 text-sm text-red-800 bg-red-50 border border-red-200 rounded-sm px-4 py-3 font-body">
+                  <AlertCircle size={16} className="shrink-0" />
                   {message}
                 </div>
               )}
 
-              {/* Submit */}
               <button
                 type="submit"
                 disabled={state === 'loading'}
@@ -173,30 +148,23 @@ export default function Waitlist() {
                 {state === 'loading' ? (
                   <>
                     <Loader2 size={18} className="animate-spin" />
-                    Joining...
+                    Sending…
                   </>
                 ) : (
                   <>
-                    Join the Waitlist
-                    <ArrowRight size={18} />
+                    Request access
+                    <ArrowRight size={18} strokeWidth={2} />
                   </>
                 )}
               </button>
             </div>
 
-            <p className="text-xs text-[#6B6B8A] text-center mt-4">
-              We respect your privacy. No spam, ever. Unsubscribe anytime.
+            <p className="text-xs text-[var(--muted-2)] text-center mt-4 font-body">
+              We use your email only for this request and related follow-up.
             </p>
           </form>
         )}
-
-        {/* Social proof */}
-        <p className="text-sm text-[#6B6B8A] mt-8 reveal">
-          Join forward-thinking teams already on the waitlist
-        </p>
       </div>
-
-      <div className="divider absolute bottom-0 inset-x-0" />
     </section>
   )
 }

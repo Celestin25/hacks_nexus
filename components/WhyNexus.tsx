@@ -18,31 +18,29 @@ type Status = 'yes' | 'no' | 'partial'
 
 const competitors: { name: string; tag: string; color: string; scores: Status[] }[] = [
   {
-    name: 'Dumb Pipes',
+    name: 'Dumb pipes',
     tag: 'Zapier, Make',
-    color: '#6B6B8A',
+    color: 'var(--muted)',
     scores: ['no', 'no', 'yes', 'partial', 'yes', 'no', 'no', 'partial'],
   },
   {
-    name: 'Walled Gardens',
-    tag: 'Salesforce, Microsoft',
-    color: '#6B6B8A',
+    name: 'Walled gardens',
+    tag: 'Large suites',
+    color: 'var(--muted)',
     scores: ['partial', 'no', 'no', 'yes', 'no', 'partial', 'partial', 'yes'],
   },
   {
     name: 'HACS NEXUS',
-    tag: 'The intelligent layer',
-    color: '#2EB9C2',
+    tag: 'Intelligent layer',
+    color: 'var(--accent)',
     scores: ['yes', 'yes', 'yes', 'yes', 'yes', 'yes', 'yes', 'yes'],
   },
 ]
 
 function StatusIcon({ status }: { status: Status }) {
-  if (status === 'yes')
-    return <Check size={16} className="text-[#2EB9C2]" />
-  if (status === 'partial')
-    return <Minus size={16} className="text-[#FEBC2E]" />
-  return <X size={16} className="text-[#6B6B8A]" />
+  if (status === 'yes') return <Check size={16} className="text-[var(--accent)]" strokeWidth={2} />
+  if (status === 'partial') return <Minus size={16} className="text-amber-700" strokeWidth={2} />
+  return <X size={16} className="text-[var(--muted-2)]" strokeWidth={2} />
 }
 
 export default function WhyNexus() {
@@ -64,94 +62,66 @@ export default function WhyNexus() {
   }, [])
 
   return (
-    <section ref={sectionRef} id="why-nexus" className="section">
-      <div className="max-w-7xl mx-auto px-6">
-        {/* Header */}
-        <div className="text-center mb-16 reveal">
-          <div className="chip mb-5 mx-auto w-fit">Why NEXUS</div>
-          <h2 className="text-4xl md:text-5xl font-extrabold tracking-tight mb-5">
-            We sit in the{' '}
-            <span className="gradient-text">intelligent middle</span>
+    <section ref={sectionRef} id="why-nexus" className="section section-muted">
+      <div className="max-w-6xl mx-auto px-6">
+        <div className="max-w-3xl mb-14 reveal">
+          <p className="chip mb-3">Why NEXUS</p>
+          <h2 className="text-3xl md:text-4xl mb-4 font-semibold leading-tight">
+            In the <span className="headline-accent">intelligent middle</span> of your stack
           </h2>
-          <p className="text-[#8888AA] text-lg max-w-2xl mx-auto">
-            Zapier can't think. Salesforce won't play nice with your stack.
-            NEXUS is the only solution that combines intelligence with flexibility.
+          <p className="text-[var(--muted)] text-lg font-body leading-relaxed">
+            Point-to-point automation and monolithic suites solve different problems. NEXUS targets the
+            space between: flexible integrations, with room for real judgment.
           </p>
         </div>
 
-        {/* Two-column context */}
         <div className="grid md:grid-cols-2 gap-6 mb-12">
-          {/* Dumb pipes */}
-          <div className="card rounded-2xl p-6 reveal reveal-delay-1 border-[#6B6B8A]/20">
-            <div className="flex items-start gap-4">
-              <div className="w-10 h-10 rounded-xl bg-[#6B6B8A]/10 border border-[#6B6B8A]/20 flex items-center justify-center flex-shrink-0 text-lg">
-                🔧
-              </div>
-              <div>
-                <h3 className="font-bold text-[#E8E8F0] mb-1">Dumb Pipes <span className="text-[#6B6B8A] font-normal text-sm">(Zapier, Make)</span></h3>
-                <p className="text-[#8888AA] text-sm leading-relaxed">
-                  Great for simple triggers but break down when you need complex decisions.
-                  They require <em>you</em> to be the engineer, and they can't reason — only route.
-                  When the logic gets complex, you're on your own.
-                </p>
-              </div>
-            </div>
+          <div className="card rounded-sm p-6 reveal reveal-delay-1">
+            <h3 className="font-semibold text-[var(--text)] mb-2 font-body">Integration tools</h3>
+            <p className="text-sm text-[var(--muted)] leading-relaxed font-body mb-3">
+              <span className="text-[var(--muted-2)]">Examples: Zapier, Make.</span> Excellent for linear
+              &quot;if this then that&quot; flows. They do not replace a staffed desk when a lead needs a
+              nuanced decision.
+            </p>
           </div>
 
-          {/* Walled gardens */}
-          <div className="card rounded-2xl p-6 reveal reveal-delay-2 border-[#6B6B8A]/20">
-            <div className="flex items-start gap-4">
-              <div className="w-10 h-10 rounded-xl bg-[#6B6B8A]/10 border border-[#6B6B8A]/20 flex items-center justify-center flex-shrink-0 text-lg">
-                🏰
-              </div>
-              <div>
-                <h3 className="font-bold text-[#E8E8F0] mb-1">Walled Gardens <span className="text-[#6B6B8A] font-normal text-sm">(Salesforce, Microsoft)</span></h3>
-                <p className="text-[#8888AA] text-sm leading-relaxed">
-                  They want you locked into their ecosystem. They don't play nice with the
-                  cheap, flexible stack modern startups actually use. Switching costs are
-                  massive and the IT overhaul alone kills smaller teams.
-                </p>
-              </div>
-            </div>
+          <div className="card rounded-sm p-6 reveal reveal-delay-2">
+            <h3 className="font-semibold text-[var(--text)] mb-2 font-body">Single-vendor suites</h3>
+            <p className="text-sm text-[var(--muted)] leading-relaxed font-body mb-3">
+              <span className="text-[var(--muted-2)]">Examples: enterprise CRM platforms.</span> Powerful
+              when you go all-in. Less helpful when your workflow spans best-of-breed products and chat apps
+              your team already uses.
+            </p>
           </div>
         </div>
 
-        {/* Comparison table */}
-        <div className="card rounded-2xl overflow-hidden reveal reveal-delay-3">
-          {/* Table header */}
-          <div className="grid grid-cols-4 gap-0 border-b border-[#2EB9C2]/10">
-            <div className="p-5 text-sm font-medium text-[#6B6B8A] uppercase tracking-wider">
+        <div className="card rounded-sm overflow-hidden reveal reveal-delay-3">
+          <div className="grid grid-cols-4 gap-0 border-b border-[var(--border-light)] bg-[var(--bg)]">
+            <div className="p-4 text-xs font-semibold text-[var(--muted-2)] uppercase tracking-wider font-body">
               Capability
             </div>
             {competitors.map((c, i) => (
-              <div
-                key={i}
-                className={`p-5 text-center ${i === 2 ? 'bg-[#2EB9C2]/06' : ''}`}
-              >
-                <div
-                  className="text-sm font-bold"
-                  style={{ color: c.color }}
-                >
+              <div key={i} className={`p-4 text-center ${i === 2 ? 'bg-[var(--accent-subtle)]' : ''}`}>
+                <div className="text-sm font-semibold font-body" style={{ color: c.color }}>
                   {c.name}
                 </div>
-                <div className="text-xs text-[#6B6B8A]">{c.tag}</div>
+                <div className="text-xs text-[var(--muted-2)] font-body">{c.tag}</div>
               </div>
             ))}
           </div>
 
-          {/* Rows */}
           {features.map((feature, fi) => (
             <div
               key={fi}
-              className={`grid grid-cols-4 gap-0 border-b border-[#2EB9C2]/06 transition-colors hover:bg-[#2EB9C2]/03 ${
+              className={`grid grid-cols-4 gap-0 border-b border-[var(--border-light)] hover:bg-slate-50/80 ${
                 fi === features.length - 1 ? 'border-b-0' : ''
               }`}
             >
-              <div className="p-4 text-sm text-[#8888AA]">{feature}</div>
+              <div className="p-3.5 text-sm text-[var(--muted)] font-body">{feature}</div>
               {competitors.map((c, ci) => (
                 <div
                   key={ci}
-                  className={`p-4 flex items-center justify-center ${ci === 2 ? 'bg-[#2EB9C2]/04' : ''}`}
+                  className={`p-3.5 flex items-center justify-center ${ci === 2 ? 'bg-teal-50/60' : ''}`}
                 >
                   <StatusIcon status={c.scores[fi]} />
                 </div>
@@ -160,13 +130,13 @@ export default function WhyNexus() {
           ))}
         </div>
 
-        {/* CTA nudge */}
         <div className="text-center mt-10 reveal">
-          <p className="text-[#8888AA] mb-4">
-            NEXUS is the only solution that sits intelligently between your tools — no lock-in, no engineers required.
+          <p className="text-[var(--muted)] mb-5 font-body max-w-xl mx-auto text-[0.95rem]">
+            If you need the flexibility of integrations and the judgment of a strong operator — in software
+            — that is the problem we focus on.
           </p>
           <a href="#waitlist" className="btn-primary inline-flex items-center gap-2">
-            Join the Waitlist
+            Join the waitlist
           </a>
         </div>
       </div>

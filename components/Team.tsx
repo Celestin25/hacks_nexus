@@ -1,22 +1,21 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
-import { Github, Linkedin, Globe } from 'lucide-react'
+import { Github, Linkedin } from 'lucide-react'
 
 const members = [
   {
     name: 'Celestin Hakorimana',
     role: 'CEO & Architect',
     avatar: 'CH',
-    color: '#2EB9C2',
-    bio: 'Master\'s Candidate in Collective Intelligence at UM6P. Bridges deep technical implementation with the theoretical frameworks of Collective Intelligence — designing systems where human ingenuity meets AI efficiency.',
+    bio: 'Master\'s candidate in collective intelligence at UM6P. Focuses on implementations where organizational knowledge and automation meet — systems that stay legible to the people who run them.',
     credentials: [
-      { icon: '🎓', text: 'MSc Collective Intelligence — UM6P' },
-      { icon: '🏛️', text: 'BSc Software Engineering (ML) — ALU' },
-      { icon: '💼', text: 'Full-Stack Developer — Andela' },
-      { icon: '🔬', text: 'Research Assistant — Agriconserv' },
+      'MSc Collective Intelligence — UM6P',
+      'BSc Software Engineering (ML) — ALU',
+      'Full-stack developer — Andela',
+      'Research assistant — Agriconserv',
     ],
-    skills: ['Python', 'API Integration', 'ML', 'System Architecture', 'Collective Intelligence'],
+    skills: ['Python', 'API integration', 'ML', 'System architecture', 'Collective intelligence'],
     links: {
       github: 'https://github.com/Celestin25',
       linkedin: '#',
@@ -25,9 +24,9 @@ const members = [
 ]
 
 const teamValues = [
-  { icon: '⚙️', title: 'Engineers First', desc: 'We build, we don\'t theorize. Every feature ships.' },
-  { icon: '🧠', title: 'AI-Augmented', desc: 'We use the tools we build. NEXUS runs our own ops.' },
-  { icon: '🎯', title: 'Outcome Obsessed', desc: 'We measure success in revenue captured for customers.' },
+  { title: 'Engineers first', desc: 'We ship. Roadmaps earn their keep against real constraints.' },
+  { title: 'Operators in the loop', desc: 'Automation should reduce noise, not hide responsibility.' },
+  { title: 'Outcomes over demos', desc: 'We care whether the workflow holds up on a busy Tuesday.' },
 ]
 
 export default function Team() {
@@ -49,47 +48,31 @@ export default function Team() {
   }, [])
 
   return (
-    <section ref={sectionRef} id="team" className="section">
-      <div className="max-w-7xl mx-auto px-6">
-        {/* Header */}
-        <div className="text-center mb-16 reveal">
-          <div className="chip mb-5 mx-auto w-fit">The Team</div>
-          <h2 className="text-4xl md:text-5xl font-extrabold tracking-tight mb-5">
-            Built by engineers{' '}
-            <span className="gradient-text">with business hunger</span>
+    <section ref={sectionRef} id="team" className="section section-muted">
+      <div className="max-w-6xl mx-auto px-6">
+        <div className="max-w-3xl mb-14 reveal">
+          <p className="chip mb-3">Team</p>
+          <h2 className="text-3xl md:text-4xl mb-4 font-semibold leading-tight">
+            People who build for <span className="headline-accent">discipline</span>, not slides
           </h2>
-          <p className="text-[#8888AA] text-lg max-w-2xl mx-auto">
-            We aren't building a research project. We're building a product. Deep experience in
-            Python, API integration, and ML — with the grit to turn complex systems into market dominance.
+          <p className="text-[var(--muted)] text-lg font-body leading-relaxed">
+            The product reflects a bias toward maintainable systems and clear ownership — the kind of work
+            you need when software touches customer-facing timing.
           </p>
         </div>
 
-        {/* Member card */}
         {members.map((member, i) => (
-          <div key={i} className="card rounded-2xl p-8 md:p-10 reveal reveal-delay-1 mb-10 max-w-3xl mx-auto">
+          <div key={i} className="card rounded-sm p-8 md:p-10 reveal reveal-delay-1 mb-10 max-w-3xl">
             <div className="flex flex-col sm:flex-row items-start gap-6">
-              {/* Avatar */}
-              <div
-                className="w-20 h-20 rounded-2xl flex items-center justify-center text-2xl font-extrabold flex-shrink-0 animate-float"
-                style={{
-                  background: `linear-gradient(135deg, ${member.color}30, #A050CA30)`,
-                  border: `2px solid ${member.color}40`,
-                  color: member.color,
-                }}
-              >
+              <div className="w-20 h-20 rounded-sm flex items-center justify-center text-xl font-semibold flex-shrink-0 border border-[var(--border-light)] bg-[var(--bg)] text-[var(--text)] font-body">
                 {member.avatar}
               </div>
 
-              <div className="flex-1">
+              <div className="flex-1 min-w-0">
                 <div className="flex flex-wrap items-start justify-between gap-3 mb-3">
                   <div>
-                    <h3 className="text-2xl font-bold text-[#E8E8F0]">{member.name}</h3>
-                    <div
-                      className="text-sm font-semibold mt-0.5"
-                      style={{ color: member.color }}
-                    >
-                      {member.role}
-                    </div>
+                    <h3 className="text-xl font-semibold text-[var(--text)] font-body">{member.name}</h3>
+                    <div className="text-sm font-semibold mt-0.5 text-[var(--accent)] font-body">{member.role}</div>
                   </div>
                   <div className="flex items-center gap-2">
                     {member.links.github && (
@@ -97,7 +80,8 @@ export default function Team() {
                         href={member.links.github}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="w-9 h-9 rounded-lg bg-[#ffffff08] border border-[#ffffff10] flex items-center justify-center text-[#8888AA] hover:text-[#2EB9C2] hover:border-[#2EB9C2]/30 transition-all"
+                        className="w-9 h-9 rounded-sm bg-[var(--bg)] border border-[var(--border-light)] flex items-center justify-center text-[var(--muted)] hover:text-[var(--text)] transition-colors"
+                        aria-label="GitHub"
                       >
                         <Github size={16} />
                       </a>
@@ -107,7 +91,8 @@ export default function Team() {
                         href={member.links.linkedin}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="w-9 h-9 rounded-lg bg-[#ffffff08] border border-[#ffffff10] flex items-center justify-center text-[#8888AA] hover:text-[#2EB9C2] hover:border-[#2EB9C2]/30 transition-all"
+                        className="w-9 h-9 rounded-sm bg-[var(--bg)] border border-[var(--border-light)] flex items-center justify-center text-[var(--muted)] hover:text-[var(--text)] transition-colors"
+                        aria-label="LinkedIn"
                       >
                         <Linkedin size={16} />
                       </a>
@@ -115,32 +100,19 @@ export default function Team() {
                   </div>
                 </div>
 
-                <p className="text-[#8888AA] text-sm leading-relaxed mb-5">{member.bio}</p>
+                <p className="text-[var(--muted)] text-sm leading-relaxed mb-5 font-body">{member.bio}</p>
 
-                {/* Credentials */}
-                <div className="grid sm:grid-cols-2 gap-2 mb-5">
-                  {member.credentials.map((c, ci) => (
-                    <div
-                      key={ci}
-                      className="flex items-center gap-2 text-sm text-[#8888AA]"
-                    >
-                      <span>{c.icon}</span>
-                      <span>{c.text}</span>
-                    </div>
+                <ul className="grid sm:grid-cols-2 gap-2 mb-5 text-sm text-[var(--muted)] font-body list-disc list-inside marker:text-[var(--muted-2)]">
+                  {member.credentials.map((c) => (
+                    <li key={c}>{c}</li>
                   ))}
-                </div>
+                </ul>
 
-                {/* Skills */}
                 <div className="flex flex-wrap gap-2">
                   {member.skills.map((skill) => (
                     <span
                       key={skill}
-                      className="text-xs px-2.5 py-1 rounded-full font-medium"
-                      style={{
-                        background: `${member.color}12`,
-                        border: `1px solid ${member.color}25`,
-                        color: member.color,
-                      }}
+                      className="text-xs px-2.5 py-1 rounded-sm font-medium font-body border border-[var(--border-light)] bg-[var(--bg)] text-[var(--muted)]"
                     >
                       {skill}
                     </span>
@@ -151,13 +123,11 @@ export default function Team() {
           </div>
         ))}
 
-        {/* Team values */}
         <div className="grid md:grid-cols-3 gap-5 reveal reveal-delay-2">
-          {teamValues.map((v, i) => (
-            <div key={i} className="card rounded-xl p-5 text-center">
-              <div className="text-3xl mb-3">{v.icon}</div>
-              <h4 className="font-bold text-[#E8E8F0] mb-1">{v.title}</h4>
-              <p className="text-sm text-[#8888AA]">{v.desc}</p>
+          {teamValues.map((v) => (
+            <div key={v.title} className="card rounded-sm p-5">
+              <h4 className="font-semibold text-[var(--text)] mb-1 font-body">{v.title}</h4>
+              <p className="text-sm text-[var(--muted)] font-body leading-relaxed">{v.desc}</p>
             </div>
           ))}
         </div>
