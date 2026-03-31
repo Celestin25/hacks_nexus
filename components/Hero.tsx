@@ -25,6 +25,111 @@ const pillars = [
   },
 ]
 
+// Particle network canvas — mimics SandTech animated mesh background
+function ParticleCanvas() {
+  const canvasRef = useRef<HTMLCanvasElement>(null)
+
+  useEffect(() => {
+    const canvas = canvasRef.current
+    if (!canvas) return
+    const ctx = canvas.getContext('2d')
+    if (!ctx) return
+
+    let animId: number
+    let W = 0, H = 0
+
+    type Particle = {
+      x: number; y: number
+      vx: number; vy: number
+      r: number
+    }
+
+    const COUNT = 90
+    const LINK_DIST = 160
+    const particles: Particle[] = []
+
+    function resize() {
+      W = canvas.offsetWidth
+      H = canvas.offsetHeight
+      canvas.width = W
+      canvas.height = H
+    }
+
+    function spawn(): Particle {
+      return {
+        x: Math.random() * W,
+        y: Math.random() * H,
+        vx: (Math.random() - 0.5) * 0.35,
+        vy: (Math.random() - 0.5) * 0.35,
+        r: Math.random() * 1.6 + 0.6,
+      }
+    }
+
+    resize()
+    for (let i = 0; i < COUNT; i++) particles.push(spawn())
+
+    function draw() {
+      ctx.clearRect(0, 0, W, H)
+
+      // Move
+      for (const p of particles) {
+        p.x += p.vx
+        p.y += p.vy
+        if (p.x < 0) p.x = W
+        if (p.x > W) p.x = 0
+        if (p.y < 0) p.y = H
+        if (p.y > H) p.y = 0
+      }
+
+      // Links
+      for (let i = 0; i < particles.length; i++) {
+        for (let j = i + 1; j < particles.length; j++) {
+          const dx = particles[i].x - particles[j].x
+          const dy = particles[i].y - particles[j].y
+          const dist = Math.sqrt(dx * dx + dy * dy)
+          if (dist < LINK_DIST) {
+            const alpha = (1 - dist / LINK_DIST) * 0.28
+            ctx.beginPath()
+            ctx.moveTo(particles[i].x, particles[i].y)
+            ctx.lineTo(particles[j].x, particles[j].y)
+            ctx.strokeStyle = `rgba(46, 185, 194, ${alpha})`
+            ctx.lineWidth = 0.8
+            ctx.stroke()
+          }
+        }
+      }
+
+      // Dots
+      for (const p of particles) {
+        ctx.beginPath()
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2)
+        ctx.fillStyle = 'rgba(46, 185, 194, 0.7)'
+        ctx.fill()
+      }
+
+      animId = requestAnimationFrame(draw)
+    }
+
+    draw()
+
+    const ro = new ResizeObserver(resize)
+    ro.observe(canvas)
+
+    return () => {
+      cancelAnimationFrame(animId)
+      ro.disconnect()
+    }
+  }, [])
+
+  return (
+    <canvas
+      ref={canvasRef}
+      className="absolute inset-0 w-full h-full pointer-events-none"
+      style={{ opacity: 0.55 }}
+    />
+  )
+}
+
 export default function Hero() {
   const ref = useRef<HTMLDivElement>(null)
 
@@ -36,14 +141,23 @@ export default function Hero() {
 
   return (
     <section className="relative min-h-[90vh] flex flex-col justify-center overflow-hidden pt-24 pb-20 border-b border-[var(--border-light)]">
-      {/* Animated gradient glow background */}
-      <div className="absolute inset-0 hero-glow" />
-      {/* Grid overlay */}
-      <div className="absolute inset-0 grid-bg opacity-40 pointer-events-none" />
-      {/* Bottom fade to bg */}
+      {/* Deep dark base */}
+      <div className="absolute inset-0" style={{ background: '#080716' }} />
+      {/* Particle network — SandTech-style animated mesh */}
+      <ParticleCanvas />
+      {/* Subtle radial glow behind text */}
+      <div
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          background:
+            'radial-gradient(ellipse 70% 60% at 30% 50%, rgba(71,91,178,0.22) 0%, transparent 70%), ' +
+            'radial-gradient(ellipse 50% 50% at 80% 20%, rgba(46,185,194,0.12) 0%, transparent 60%)',
+        }}
+      />
+      {/* Bottom fade */}
       <div
         className="absolute bottom-0 left-0 right-0 h-32 pointer-events-none"
-        style={{ background: 'linear-gradient(to bottom, transparent, var(--bg))' }}
+        style={{ background: 'linear-gradient(to bottom, transparent, #080716)' }}
       />
 
       <div
