@@ -4,6 +4,8 @@ import Problem from '@/components/Problem'
 import HowItWorks from '@/components/HowItWorks'
 import WhyNexus from '@/components/WhyNexus'
 import UseCases from '@/components/UseCases'
+import Industries from '@/components/Industries'
+import Impact from '@/components/Impact'
 import Team from '@/components/Team'
 import Waitlist from '@/components/Waitlist'
 import Footer from '@/components/Footer'
@@ -19,6 +21,8 @@ export default function Home() {
       <HowItWorks />
       <WhyNexus />
       <UseCases />
+      <Industries />
+      <Impact />
       <Team />
       <Waitlist />
       <Footer />

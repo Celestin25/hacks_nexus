@@ -7,6 +7,7 @@ const links = [
   { label: 'How it works', href: '#how-it-works' },
   { label: 'Why NEXUS', href: '#why-nexus' },
   { label: 'Use cases', href: '#use-cases' },
+  { label: 'Industries', href: '#industries' },
   { label: 'Team', href: '#team' },
 ]
 

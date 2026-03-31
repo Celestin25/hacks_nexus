@@ -2,28 +2,32 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Light, editorial B2B — human-designed, not “dark SaaS demo” */
+/* SandTech-inspired dark theme */
 :root {
-  --accent: #0f766e;
-  --accent-hover: #115e59;
-  --accent-subtle: rgba(15, 118, 110, 0.08);
-  --accent-border: rgba(15, 118, 110, 0.35);
-  --bg: #f7f6f3;
-  --bg-alt: #eeede8;
-  --bg-elevated: #ffffff;
-  --surface: #ffffff;
-  --border: rgba(15, 23, 42, 0.12);
-  --border-light: rgba(15, 23, 42, 0.06);
-  --text: #0f172a;
-  --muted: #475569;
+  --accent: #2eb9c2;
+  --accent-hover: #04f3d8;
+  --accent-subtle: rgba(46, 185, 194, 0.12);
+  --accent-border: rgba(46, 185, 194, 0.35);
+  --bg: #0d0c24;
+  --bg-alt: #13123a;
+  --bg-elevated: #191840;
+  --surface: #191840;
+  --border: rgba(255, 255, 255, 0.12);
+  --border-light: rgba(255, 255, 255, 0.07);
+  --text: #f1f5f9;
+  --muted: #94a3b8;
   --muted-2: #64748b;
   --ink: #ffffff;
-  --cta: #111827;
-  --cta-hover: #1f2937;
+  --cta: #475bb2;
+  --cta-hover: #38488e;
 }
 
 html {
   scroll-behavior: smooth;
+}
+
+section[id] {
+  scroll-margin-top: 5.5rem;
 }
 
 body {
@@ -50,23 +54,39 @@ h1, h2, h3, h4, h5 {
 
 .grid-bg {
   background-image:
-    linear-gradient(rgba(15, 23, 42, 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
   background-size: 80px 80px;
+}
+
+/* Hero animated glow background */
+.hero-glow {
+  background:
+    radial-gradient(ellipse at 15% 55%, rgba(71, 91, 178, 0.45) 0%, transparent 55%),
+    radial-gradient(ellipse at 85% 20%, rgba(46, 185, 194, 0.3) 0%, transparent 50%),
+    radial-gradient(ellipse at 55% 85%, rgba(90, 39, 145, 0.35) 0%, transparent 55%),
+    var(--bg);
+  animation: glowShift 10s ease-in-out infinite alternate;
+}
+
+@keyframes glowShift {
+  0%   { background-position: 0% 0%; }
+  50%  { background-position: 5% 5%; }
+  100% { background-position: -3% 3%; }
 }
 
 .card {
   background: var(--surface);
   border: 1px solid var(--border-light);
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
   transition:
     border-color 0.2s ease,
     box-shadow 0.2s ease;
 }
 
 .card:hover {
-  border-color: var(--border);
-  box-shadow: 0 4px 24px rgba(15, 23, 42, 0.06);
+  border-color: var(--accent-border);
+  box-shadow: 0 4px 24px rgba(46, 185, 194, 0.08);
   transform: none;
 }
 
@@ -78,17 +98,17 @@ h1, h2, h3, h4, h5 {
   border-radius: 0;
   font-size: 0.8125rem;
   font-family: var(--font-body), system-ui, sans-serif;
-  color: var(--muted);
+  color: var(--accent);
   font-weight: 600;
-  letter-spacing: 0.02em;
-  text-transform: none;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .btn-primary {
   background: var(--cta);
   color: var(--ink);
   padding: 14px 28px;
-  border-radius: 2px;
+  border-radius: 4px;
   font-family: var(--font-body), system-ui, sans-serif;
   font-weight: 600;
   font-size: 0.9375rem;
@@ -104,11 +124,11 @@ h1, h2, h3, h4, h5 {
 }
 
 .btn-outline {
-  border: 1px solid var(--border);
-  color: var(--text);
+  border: 1px solid var(--accent-border);
+  color: var(--accent);
   background: transparent;
   padding: 14px 28px;
-  border-radius: 2px;
+  border-radius: 4px;
   font-family: var(--font-body), system-ui, sans-serif;
   font-weight: 600;
   font-size: 0.9375rem;
@@ -118,9 +138,9 @@ h1, h2, h3, h4, h5 {
 }
 
 .btn-outline:hover {
-  border-color: var(--text);
-  color: var(--text);
-  background: rgba(15, 23, 42, 0.03);
+  border-color: var(--accent);
+  color: var(--accent-hover);
+  background: var(--accent-subtle);
 }
 
 .section {
@@ -143,16 +163,16 @@ h1, h2, h3, h4, h5 {
   background: var(--bg-alt);
 }
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: #334155;
   border-radius: 4px;
 }
 
 .stat-value {
   font-family: var(--font-body), system-ui, sans-serif;
   font-size: clamp(1.75rem, 4vw, 2.75rem);
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: -0.03em;
-  color: var(--text);
+  color: var(--accent);
 }
 
 .compare-yes {

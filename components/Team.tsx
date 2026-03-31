@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from 'react'
 import { Github, Linkedin } from 'lucide-react'
+import { shouldReveal } from '@/lib/reveal'
 
 const members = [
   {
@@ -36,12 +37,12 @@ export default function Team() {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((e) => {
-          if (e.isIntersecting) {
+          if (shouldReveal(e)) {
             e.target.querySelectorAll('.reveal').forEach((el) => el.classList.add('revealed'))
           }
         })
       },
-      { threshold: 0.08 }
+      { threshold: 0, rootMargin: '0px 0px -10px 0px' }
     )
     if (sectionRef.current) observer.observe(sectionRef.current)
     return () => observer.disconnect()

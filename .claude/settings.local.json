@@ -3,7 +3,12 @@
     "allow": [
       "WebFetch(domain:www.sandtech.com)",
       "Bash(npm install:*)",
-      "Bash(npm run:*)"
+      "Bash(npm run:*)",
+      "Bash(npx tsc:*)",
+      "Bash(npx next:*)",
+      "Bash(rm:*)",
+      "WebFetch(domain:sandtech.io)",
+      "WebFetch(domain:sand.ai)"
     ]
   }
 }

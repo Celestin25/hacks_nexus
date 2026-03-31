@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { ArrowRight, CheckCircle, AlertCircle, Loader2 } from 'lucide-react'
+import { shouldReveal } from '@/lib/reveal'
 
 type State = 'idle' | 'loading' | 'success' | 'error'
 
@@ -17,12 +18,12 @@ export default function Waitlist() {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((e) => {
-          if (e.isIntersecting) {
+          if (shouldReveal(e)) {
             e.target.querySelectorAll('.reveal').forEach((el) => el.classList.add('revealed'))
           }
         })
       },
-      { threshold: 0.08 }
+      { threshold: 0, rootMargin: '0px 0px -10px 0px' }
     )
     if (sectionRef.current) observer.observe(sectionRef.current)
     return () => observer.disconnect()
@@ -134,7 +135,7 @@ export default function Waitlist() {
               </div>
 
               {state === 'error' && (
-                <div className="flex items-center gap-2 text-sm text-red-800 bg-red-50 border border-red-200 rounded-sm px-4 py-3 font-body">
+                <div className="flex items-center gap-2 text-sm text-red-400 bg-red-950/40 border border-red-800/50 rounded-sm px-4 py-3 font-body">
                   <AlertCircle size={16} className="shrink-0" />
                   {message}
                 </div>

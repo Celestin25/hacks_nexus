@@ -36,21 +36,31 @@ export default function Hero() {
 
   return (
     <section className="relative min-h-[90vh] flex flex-col justify-center overflow-hidden pt-24 pb-20 border-b border-[var(--border-light)]">
+      {/* Animated gradient glow background */}
+      <div className="absolute inset-0 hero-glow" />
+      {/* Grid overlay */}
+      <div className="absolute inset-0 grid-bg opacity-40 pointer-events-none" />
+      {/* Bottom fade to bg */}
+      <div
+        className="absolute bottom-0 left-0 right-0 h-32 pointer-events-none"
+        style={{ background: 'linear-gradient(to bottom, transparent, var(--bg))' }}
+      />
+
       <div
         ref={ref}
         className="reveal relative z-10 max-w-6xl mx-auto px-6 w-full"
       >
-        <p className="text-[var(--muted)] text-base md:text-lg font-body mb-4 max-w-2xl">
-          Your stack is fragmented.
+        <p className="text-[var(--accent)] text-sm font-semibold tracking-widest uppercase font-body mb-5">
+          Agentic Automation Architecture
         </p>
 
-        <h1 className="text-4xl sm:text-5xl md:text-[3.25rem] leading-[1.08] mb-8 max-w-4xl font-semibold tracking-tight">
+        <h1 className="text-4xl sm:text-5xl md:text-[3.5rem] leading-[1.08] mb-8 max-w-4xl font-bold tracking-tight">
           Your tools don&apos;t talk to each other.
           <br />
           <span className="headline-accent">We connect them.</span>
         </h1>
 
-        <ul className="space-y-2 mb-4 text-lg text-[var(--text)] max-w-xl font-body">
+        <ul className="space-y-2 mb-4 text-lg text-[var(--muted)] max-w-xl font-body">
           <li>Faster responses when leads arrive.</li>
           <li>Fewer dropped opportunities.</li>
           <li>One operational picture across apps.</li>

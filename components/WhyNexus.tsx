@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from 'react'
 import { Check, X, Minus } from 'lucide-react'
+import { shouldReveal } from '@/lib/reveal'
 
 const features = [
   'AI-powered decisions (not just triggers)',
@@ -50,12 +51,12 @@ export default function WhyNexus() {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((e) => {
-          if (e.isIntersecting) {
+          if (shouldReveal(e)) {
             e.target.querySelectorAll('.reveal').forEach((el) => el.classList.add('revealed'))
           }
         })
       },
-      { threshold: 0.08 }
+      { threshold: 0, rootMargin: '0px 0px -10px 0px' }
     )
     if (sectionRef.current) observer.observe(sectionRef.current)
     return () => observer.disconnect()
@@ -96,7 +97,7 @@ export default function WhyNexus() {
         </div>
 
         <div className="card rounded-sm overflow-hidden reveal reveal-delay-3">
-          <div className="grid grid-cols-4 gap-0 border-b border-[var(--border-light)] bg-[var(--bg)]">
+          <div className="grid grid-cols-4 gap-0 border-b border-[var(--border-light)] bg-[var(--bg-elevated)]">
             <div className="p-4 text-xs font-semibold text-[var(--muted-2)] uppercase tracking-wider font-body">
               Capability
             </div>
@@ -113,7 +114,7 @@ export default function WhyNexus() {
           {features.map((feature, fi) => (
             <div
               key={fi}
-              className={`grid grid-cols-4 gap-0 border-b border-[var(--border-light)] hover:bg-slate-50/80 ${
+              className={`grid grid-cols-4 gap-0 border-b border-[var(--border-light)] hover:bg-white/5 ${
                 fi === features.length - 1 ? 'border-b-0' : ''
               }`}
             >
@@ -121,7 +122,7 @@ export default function WhyNexus() {
               {competitors.map((c, ci) => (
                 <div
                   key={ci}
-                  className={`p-3.5 flex items-center justify-center ${ci === 2 ? 'bg-teal-50/60' : ''}`}
+                  className={`p-3.5 flex items-center justify-center ${ci === 2 ? 'bg-teal-900/20' : ''}`}
                 >
                   <StatusIcon status={c.scores[fi]} />
                 </div>
