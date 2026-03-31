@@ -32,7 +32,7 @@ function ParticleCanvas() {
   useEffect(() => {
     const canvas = canvasRef.current
     if (!canvas) return
-    const ctx = canvas.getContext('2d')
+    const ctx = canvas.getContext('2d')!
     if (!ctx) return
 
     let animId: number
@@ -49,10 +49,10 @@ function ParticleCanvas() {
     const particles: Particle[] = []
 
     function resize() {
-      W = canvas.offsetWidth
-      H = canvas.offsetHeight
-      canvas.width = W
-      canvas.height = H
+      W = canvas!.offsetWidth
+      H = canvas!.offsetHeight
+      canvas!.width = W
+      canvas!.height = H
     }
 
     function spawn(): Particle {
